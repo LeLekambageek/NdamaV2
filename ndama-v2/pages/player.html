@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ndama — Lecteur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/player.css">
+</head>
+<body class="player-page">
+
+  <!-- TOPBAR -->
+  <header class="topbar topbar-player">
+    <button class="back-btn" onclick="history.back()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+    <div class="logo" onclick="window.location.href='../index.html'">Ndama<span class="logo-dot">.</span></div>
+    <div class="player-match-title" id="playerMatchTitle">Chargement…</div>
+  </header>
+
+  <!-- PLAYER LAYOUT -->
+  <div class="player-layout">
+
+    <!-- VIDEO + MATCH INFO -->
+    <div class="player-main">
+
+      <!-- VIDEO -->
+      <div class="video-container" id="videoContainer">
+        <div class="video-placeholder" id="videoPlaceholder">
+          <div class="vp-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#08080d"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+          <p class="vp-text">Sélectionne un flux pour démarrer</p>
+        </div>
+        <iframe
+          id="streamFrame"
+          allowfullscreen
+          allow="autoplay; fullscreen"
+          style="display:none">
+        </iframe>
+      </div>
+
+      <!-- MATCH INFO -->
+      <div class="match-info" id="matchInfo">
+        <div class="mi-teams">
+          <div class="mi-team">
+            <div class="mi-badge" id="homeBadge">🏆</div>
+            <div class="mi-name" id="homeName">—</div>
+          </div>
+          <div class="mi-center">
+            <div class="mi-vs">VS</div>
+            <div id="liveTagPlayer"></div>
+          </div>
+          <div class="mi-team">
+            <div class="mi-badge" id="awayBadge">🏆</div>
+            <div class="mi-name" id="awayName">—</div>
+          </div>
+        </div>
+        <div class="mi-meta">
+          <span class="mi-cat" id="matchCat">—</span>
+          <span class="mi-time" id="matchTime">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STREAMS PANEL -->
+    <aside class="streams-panel">
+      <div class="sp-header">
+        <div class="sp-title">Flux disponibles</div>
+        <div class="sp-count" id="streamCount"></div>
+      </div>
+      <div class="sp-list" id="streamsList">
+        <div class="sp-loading">
+          <div class="spinner"></div>
+          <span>Chargement des flux…</span>
+        </div>
+      </div>
+    </aside>
+
+  </div><!-- /.player-layout -->
+
+  <script src="../js/player.js"></script>
+</body>
+</html>
